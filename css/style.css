@@ -1,72 +1,224 @@
+:root {
+  color-scheme: light;
+  --color-text: #0F8511;
+  --color-background: #FCFCFC;
+  --color-accent: #158189;
+  --color-accent-dark: #10656b;
+  --color-border: #b8d7d3;
+  --color-surface: #f0f8f6;
+  --content-width: 68rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
 body {
-  background: #d9d9d9;
-  font-family: "Times New Roman", serif;
-  font-size: 13px;
-  color: #777777;
-}
-
-.page {
-  background: #eeeeee;
-  border: 3px double #999999;
-}
-
-.bandeau {
-  background: #ff6600;
-  padding: 20px;
-  text-align: center;
-}
-
-.gros-titre {
-  font-family: "Comic Sans MS", cursive;
-  font-size: 30px;
-  color: #ffcc00;
-}
-
-.sous-titre {
-  font-size: 11px;
-  color: #ffe0c0;
-  font-style: italic;
-}
-
-.colonne-gauche {
-  vertical-align: top;
-  background: #cccccc;
-  padding: 10px;
-}
-
-.menu-titre {
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-.colonne-droite {
-  vertical-align: top;
-  padding: 10px 20px;
-  text-align: justify;
-}
-
-.titre {
-  font-size: 16px;
-  font-weight: bold;
-  color: #ff6600;
-  margin-top: 15px;
-}
-
-.petit {
-  font-size: 10px;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 16pt;
+  line-height: 1.65;
 }
 
 a {
-  color: #999999;
+  color: var(--color-accent-dark);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  transform: translateY(-160%);
+  background: var(--color-background);
+  border: 2px solid var(--color-accent);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header {
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  width: fit-content;
+  color: var(--color-text);
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.25;
   text-decoration: none;
 }
 
-a:focus {
-  outline: none;
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
 
-.pied {
-  font-size: 10px;
-  text-align: center;
-  padding: 5px;
+.site-nav a {
+  font-weight: 700;
+}
+
+.intro {
+  padding-block: 2.25rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.intro-label {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+h1,
+h2 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 8vw, 3rem);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+.section {
+  padding-block: 2rem;
+  border-bottom: 2px solid var(--color-border);
+  scroll-margin-top: 1rem;
+}
+
+.hours-list,
+.price-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours-list li,
+.price-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.hours-list li + li,
+.price-list > div + div {
+  margin-top: 0.5rem;
+}
+
+.hours-list strong,
+.price-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.price-list dt {
+  font-weight: 400;
+}
+
+.section-note {
+  margin-top: 1.25rem;
+}
+
+.text-link {
+  font-weight: 700;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-accent-dark);
+  border-radius: 0.25rem;
+  background: var(--color-accent-dark);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: var(--color-background);
+  color: var(--color-accent-dark);
+}
+
+address {
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+address p:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  background: var(--color-surface);
+}
+
+@media (min-width: 48rem) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .intro {
+    padding-block: 3rem;
+  }
+
+  .section {
+    padding-block: 2.5rem;
+  }
+
+  .hours-list li,
+  .price-list > div {
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.2fr);
+    align-items: baseline;
+    gap: 1rem;
+  }
 }
