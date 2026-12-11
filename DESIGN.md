@@ -19,6 +19,10 @@
 - Tutoiement ou vouvoiement, style des phrases : Tutoiment, phrases décontractés mais qui restent professionnelles
 
 ## Ordre de la page d'accueil
-1. À compléter
-2. À compléter
-3. Notre histoire
+1. Qui sommes-nous
+2. Horaires de l'atelier
+3. Tarifs
+4. Vélos d'occasion
+5. Remise en selle
+6. Devenir bénévole
+7. Nous trouver
